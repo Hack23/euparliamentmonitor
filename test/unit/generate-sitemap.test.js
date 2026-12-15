@@ -502,30 +502,32 @@ describe('generate-sitemap', () => {
 
       // Malicious title must be escaped in the sitemap article list
       expect(html).toContain('&lt;script&gt;');
-      // The <script> tags should be (1-4) the four JSON-LD structured-
-      // data blocks (WebSite, Organization, CollectionPage, FAQPage),
-      // (5) the theme toggle, and (6) the same-origin PWA register script
-      // — never from the untrusted article title.
+      // Four JSON-LD blocks, the theme toggle, the PWA register script,
+      // and the Cloudflare Web Analytics beacon — never from the title.
       const scriptTags = html.match(/<script\b[^>]*>/gi) || [];
-      expect(scriptTags.length).toBe(6);
+      expect(scriptTags).toHaveLength(7);
 
       const jsonLdScripts = scriptTags.filter((tag) =>
         /\btype="application\/ld\+json"/i.test(tag)
       );
-      expect(jsonLdScripts.length).toBe(4);
+      expect(jsonLdScripts).toHaveLength(4);
 
-      // Non-JSON-LD scripts: theme toggle (inline) + pwa-register (same-origin src)
+      // Non-JSON-LD scripts: theme toggle, PWA register, and Cloudflare analytics.
       const nonJsonLdScripts = scriptTags.filter(
         (tag) => !/\btype="application\/ld\+json"/i.test(tag)
       );
-      expect(nonJsonLdScripts.length).toBe(2);
-      // Every non-JSON-LD script must be safe — either inline (no src) or
-      // referencing a same-origin path under `js/`.
+      expect(nonJsonLdScripts).toHaveLength(3);
+      expect(html).toContain('src="https://static.cloudflareinsights.com/beacon.min.js"');
+      // Every external non-JSON-LD script must be same-origin under `js/`
+      // or the explicitly trusted Cloudflare analytics beacon.
       for (const tag of nonJsonLdScripts) {
         expect(/^<script\b/i.test(tag)).toBe(true);
         const srcMatch = tag.match(/\bsrc="([^"]+)"/i);
         if (srcMatch) {
-          expect(srcMatch[1].startsWith('js/')).toBe(true);
+          expect(
+            srcMatch[1].startsWith('js/') ||
+              srcMatch[1] === 'https://static.cloudflareinsights.com/beacon.min.js'
+          ).toBe(true);
         }
       }
     });
