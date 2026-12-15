@@ -834,6 +834,8 @@ Progressive disclosure uses semantic HTML (`<section>` + `<details>/<summary>`) 
 
 `article-html.ts` calls `buildSiteFooter()` with language and path prefix. When `articleCount` is available, the footer can include article-count stats derived from `discoverAnalysisRuns()`.
 
+The shared footer appends the Cloudflare Web Analytics beacon to every generated article and language landing page. `scripts/ensure-web-analytics.js` also updates existing root, `news/`, and `docs/` HTML pages idempotently; it runs during `npm run prebuild`, documentation generation, and release documentation builds so generated output keeps the beacon.
+
 ---
 
 ## 📦 Generated Files and Deployment
@@ -844,7 +846,7 @@ Progressive disclosure uses semantic HTML (`<section>` + `<details>/<summary>`) 
 |---|---|
 | `npm run generate-article -- --run <dir>` | `news/<slug>.en.md` and `news/<slug>-<lang>.html` for each language. |
 | `npm run generate-article:all` | Regenerates all valid analysis runs under `analysis/daily/**/manifest.json`. |
-| `npm run prebuild` | Runs news indexes and sitemap generation before build/deploy. |
+| `npm run prebuild` | Runs news indexes and sitemap generation, then ensures all root, `news/`, and `docs/` HTML pages include Cloudflare Web Analytics. |
 | `npm run copy-vendor` | Copies Chart.js, Chart.js annotation plugin, D3, and Mermaid vendor assets to `js/vendor/`. |
 
 ### Deployment workflow
