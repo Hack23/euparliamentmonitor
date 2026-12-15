@@ -52,6 +52,9 @@ describe('wrapArticleHtml', () => {
     expect(html).toContain('<html lang="en"');
     expect(html).toContain('<h1>Test Article</h1>');
     expect(html).toContain('Body content.');
+    expect(html).toContain(
+      `<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;1dcf2c7e998744d0a9aa5bdda9f62cd8&quot;}"></script><!-- End Cloudflare Web Analytics -->`
+    );
   });
 
   it('applies reader-friendly transforms by default but allows explicit opt-out', () => {

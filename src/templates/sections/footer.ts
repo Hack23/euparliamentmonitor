@@ -49,6 +49,7 @@ import { icon, type IconName } from '../icons.js';
 
 /** Icon name used for security/transparency links across the chrome. */
 const ICON_SECURITY: IconName = 'shield-star';
+const CLOUDFLARE_WEB_ANALYTICS = `<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;1dcf2c7e998744d0a9aa5bdda9f62cd8&quot;}"></script><!-- End Cloudflare Web Analytics -->`;
 
 /**
  * Options for building the shared site footer.
@@ -93,7 +94,7 @@ function buildFooterLangGrid(currentLang: LanguageCode, pathPrefix: string): str
  * footer-bottom bar with copyright, version, and a localized disclaimer.
  *
  * @param options - {@link SiteFooterOptions} controlling lang, pathPrefix, and articleCount.
- * @returns HTML string for `<footer class="site-footer">…</footer>`.
+ * @returns HTML string for the shared footer and Cloudflare analytics beacon.
  */
 export function buildSiteFooter(options: SiteFooterOptions): string {
   const { lang, pathPrefix, articleCount } = options;
@@ -220,5 +221,6 @@ export function buildSiteFooter(options: SiteFooterOptions): string {
       <p>&copy; 2008-${year} <a href="https://hack23.com" target="_blank" rel="noopener noreferrer">Hack23 AB</a> (Org.nr 5595347807) | Gothenburg, Sweden | ${buildLine}</p>
       <p class="footer-disclaimer"><span aria-hidden="true">⚠️</span> ${disclaimerText} <a href="https://github.com/Hack23/euparliamentmonitor/issues" target="_blank" rel="noopener noreferrer">${reportIssuesLabel}</a>.</p>
     </div>
-  </footer>`;
+  </footer>
+${CLOUDFLARE_WEB_ANALYTICS}`;
 }

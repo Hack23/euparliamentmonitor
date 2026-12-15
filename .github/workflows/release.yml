@@ -188,6 +188,9 @@ jobs:
           echo "📚 Generating documentation index..."
           npm run docs:index
 
+      - name: Add Cloudflare Web Analytics to generated documentation
+        run: node scripts/ensure-web-analytics.js
+
       - name: Verify documentation structure
         run: |
           echo "🔍 Verifying documentation structure..."

@@ -56,7 +56,7 @@
     "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
-    "prebuild": "node scripts/generators/build-info.js && node scripts/generators/news-indexes.js && node scripts/generators/sitemap.js",
+    "prebuild": "node scripts/generators/build-info.js && node scripts/generators/news-indexes.js && node scripts/generators/sitemap.js && node scripts/ensure-web-analytics.js",
     "generate-build-info": "node scripts/generators/build-info.js",
     "tsc:7": "node ./node_modules/typescript-7/bin/tsc",
     "build": "npm run tsc:7",
@@ -108,7 +108,7 @@
     "docs:api": "typedoc",
     "docs:copy-reports": "node scripts/utils/copy-test-reports.js",
     "docs:index": "node scripts/utils/generate-docs-index.js",
-    "docs:generate": "npm run docs:api && npm run docs:copy-reports && npm run docs:index",
+    "docs:generate": "npm run docs:api && npm run docs:copy-reports && npm run docs:index && node scripts/ensure-web-analytics.js",
     "prepare": "husky",
     "prepublishOnly": "npm run lint && npm run test"
   },
