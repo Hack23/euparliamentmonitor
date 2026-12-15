@@ -9,7 +9,7 @@
 
 <p align="center">
   <strong>How European Parliament analysis artifacts become Markdown sources, multilingual HTML articles, and deployed static-site assets</strong><br>
-  <em>Agentic workflows · Political intelligence methodologies · Aggregator code · UI/UX · S3/CloudFront delivery</em>
+  <em>Agentic workflows · Political intelligence methodologies · Aggregator code · UI/UX · GitHub Pages DR delivery</em>
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 
 ## 🎯 Purpose
 
-This document is the end-to-end reference for generating EU Parliament Monitor articles. It explains how an agentic workflow collects European Parliament data, produces structured political-intelligence artifacts under `analysis/daily/`, converts those artifacts into an aggregated Markdown source, renders 14 language-aware HTML variants, supports Mermaid / Chart.js / D3-enhanced UI, and deploys the resulting static site through AWS S3 + CloudFront.
+This document is the end-to-end reference for generating EU Parliament Monitor articles. It explains how an agentic workflow collects European Parliament data, produces structured political-intelligence artifacts under `analysis/daily/`, converts those artifacts into an aggregated Markdown source, renders 14 language-aware HTML variants, supports Mermaid / Chart.js / D3-enhanced UI, and publishes the resulting static site through the GitHub Pages disaster-recovery path.
 
 The current production model is the **April 2026 aggregator-era pipeline**:
 
@@ -52,7 +52,7 @@ flowchart LR
     D --> E["🔷 Generated Markdown<br/>news/*.en.md"]
     D --> F["🟢 Generated HTML<br/>news/*-{lang}.html"]
     F --> G["🟠 Derived indexes<br/>metadata + sitemap"]
-    G --> H["🟢 S3 sync<br/>CloudFront invalidation"]
+    G --> H["🟢 GitHub Pages<br/>DR publication"]
 
     style A fill:#1565C0,color:#ffffff
     style B fill:#7B1FA2,color:#ffffff
@@ -86,7 +86,7 @@ flowchart LR
 | Political accountability | Preserves traceability from public article sections back to `analysis/daily/<date>/<type>/` artifacts, raw MCP payloads, and `manifest.json`. |
 | Editorial quality | Forces agents to use structured methodologies, confidence levels, source grading, WEP probability bands, and Pass-2 readback before publication. |
 | Operational resilience | Separates AI-authored analysis from deterministic HTML rendering, reducing template-prose leaks and making articles reproducible. |
-| Public distribution | Publishes static HTML through S3 + CloudFront with short HTML cache and long immutable asset cache. |
+| Public distribution | Publishes static HTML through the GitHub Pages disaster-recovery path. |
 
 The political-analysis object is not a single blob of prose. It is a **run directory**:
 
@@ -731,11 +731,11 @@ Analysis artifacts require color-coded Mermaid diagrams. The Markdown renderer c
 |---|---|
 | Artifact authoring | Methodologies require `flowchart`, `quadrantChart`, `mindmap`, `timeline`, `pie`, `xyChart`, or `graph` diagrams depending on artifact type. |
 | Renderer | `markdown-renderer.ts` emits `<figure class="mermaid-figure" role="img" aria-label="Mermaid diagram N">` wrapping a `<pre class="mermaid">…</pre>` block. Every `quadrantChart` fence is run through `sanitizeMermaidQuadrantChart()` first — it auto-quotes any unquoted `quadrant-N`, `x-axis`, `y-axis`, or data-point label so Unicode characters that the v11 lexer rejects (em-dash `—`, en-dash `–`, ellipsis `…`, parentheses, colons, `€`) no longer cause `Lexical error … Unrecognized text` and prevent the diagram from rendering. Other diagram types (`flowchart`, `sequenceDiagram`, `mindmap`, `pie`, `gantt`, `xychart-beta`, …) accept the same characters in unquoted labels and are passed through unchanged. |
-| HTML shell | `article-html.ts` injects `<script type="module" src="../js/mermaid-init.js?v=<MERMAID_VERSION>" defer>` in `<head>`. The `?v=` query parameter is sourced from `devDependencies.mermaid` in `package.json` and busts browser / CloudFront caches automatically when the version is bumped. |
+| HTML shell | `article-html.ts` injects `<script type="module" src="../js/mermaid-init.js?v=<MERMAID_VERSION>" defer>` in `<head>`. The `?v=` query parameter is sourced from `devDependencies.mermaid` in `package.json` and busts browser caches automatically when the version is bumped. |
 | Initializer | `js/mermaid-init.js` dynamically `import()`s `./vendor/mermaid/mermaid.esm.min.mjs` from the same origin (no external CDN), upgrades each `<pre class="mermaid">` to `<div class="mermaid">`, and runs Mermaid in `requestIdleCallback` so first paint stays fast. Errors are caught and the raw source remains readable as a fallback. |
 | Vendor copy | `npm run copy-vendor` bundles `mermaid.esm.min.mjs` and all of its dynamic-import chunks into a **single self-contained ESM file** at `js/vendor/mermaid/mermaid.esm.min.mjs` using esbuild. The previous "entry + 81 chunks under `chunks/mermaid.esm.min/`" layout was abandoned in May 2026 after every chunk URL started returning 403 from CloudFront — see the rationale in `scripts/copy-vendor.js`. Bundling at vendor time keeps `script-src 'self'` intact and eliminates the multi-file dependency. |
 | Version pinning | `package.json` pins `"mermaid": "11.15.0"` (no semver range char). The `MERMAID_VERSION` constant in `src/constants/config.ts` strips any leading `^` / `~` defensively and feeds the cache-bust query. |
-| S3 deploy | `.github/workflows/deploy-s3.yml` runs `npm run copy-vendor` before sync so the vendored bundle ships under `s3://…/js/vendor/mermaid/…`, syncs `*.mjs` with `cache-control: max-age=31536000, immutable`, and patches the `?v=` query in **every** `news/*.html` (legacy + aggregator-generated) so historical articles also benefit from the cache-bust on the next deploy. |
+| Static publication | GitHub Pages publishes the committed static output through the `gh-pages` disaster-recovery path; the current publishing flow does not use S3 or CloudFront. |
 | Operational note | If `js/vendor/mermaid/` is absent, the dynamic `import()` fails silently — the raw `<pre class="mermaid">` source remains visible to readers and the rest of the page continues to work. |
 
 ### Chart.js
@@ -834,6 +834,8 @@ Progressive disclosure uses semantic HTML (`<section>` + `<details>/<summary>`) 
 
 `article-html.ts` calls `buildSiteFooter()` with language and path prefix. When `articleCount` is available, the footer can include article-count stats derived from `discoverAnalysisRuns()`.
 
+The shared footer appends the Cloudflare Web Analytics beacon to every generated article and language landing page. `scripts/ensure-web-analytics.js` also updates existing root, `news/`, and `docs/` HTML pages idempotently; it runs during `npm run prebuild`, documentation generation, and release documentation builds so generated output keeps the beacon.
+
 ---
 
 ## 📦 Generated Files and Deployment
@@ -844,43 +846,20 @@ Progressive disclosure uses semantic HTML (`<section>` + `<details>/<summary>`) 
 |---|---|
 | `npm run generate-article -- --run <dir>` | `news/<slug>.en.md` and `news/<slug>-<lang>.html` for each language. |
 | `npm run generate-article:all` | Regenerates all valid analysis runs under `analysis/daily/**/manifest.json`. |
-| `npm run prebuild` | Runs news indexes and sitemap generation before build/deploy. |
+| `npm run prebuild` | Runs news indexes and sitemap generation, then ensures all root, `news/`, and `docs/` HTML pages include Cloudflare Web Analytics. |
 | `npm run copy-vendor` | Copies Chart.js, Chart.js annotation plugin, D3, and Mermaid vendor assets to `js/vendor/`. |
 
-### Deployment workflow
+### GitHub Pages disaster-recovery publication
 
-The repository uses `.github/workflows/deploy-s3.yml`. It deploys on `push` to `main` and `workflow_dispatch`.
-
-Key properties:
+The current static-site delivery path is the GitHub Pages disaster-recovery path. S3/CloudFront upload, cache-policy, and invalidation steps are not part of this publishing flow.
 
 | Area | Value |
 |---|---|
-| AWS region | `us-east-1` |
-| S3 bucket | `euparliamentmonitor-frontend-us-east-1-172017021075` |
-| CloudFront stack | `euparliamentmonitor-frontend` |
-| Auth | GitHub OIDC via `aws-actions/configure-aws-credentials` and role `GithubWorkFlowRole`. |
-| Runner hardening | `step-security/harden-runner` with block egress and explicit endpoint allowlist. |
-| Pre-deploy generation | `npm ci`, `npm run prebuild`, remove `node_modules`. |
-| Legacy compatibility | Normalizes CSP in legacy `news/*.html` files before sync. |
-| Final step | CloudFront distribution discovery and `aws cloudfront create-invalidation --paths "/*"`. |
-
-### S3 sync categories and cache policy
-
-| File class | Sync rule | Cache policy | Content type |
-|---|---|---|---|
-| HTML | `--include '*.html'` | `public, max-age=3600, must-revalidate` | `text/html; charset=utf-8` |
-| CSS | `--include '*.css'` | `public, max-age=31536000, immutable` | `text/css; charset=utf-8` |
-| JS | `--include '*.js'`, excluding `*.config.js` | `public, max-age=31536000, immutable` | `text/javascript; charset=utf-8` |
-| SVG | `--include '*.svg'` | `public, max-age=31536000, immutable` | `image/svg+xml` |
-| Raster images | `*.webp`, `*.png`, `*.jpg`, `*.jpeg`, `*.gif`, `*.ico` | `public, max-age=31536000, immutable` | guessed |
-| Fonts | `*.woff`, `*.woff2`, `*.ttf`, `*.eot`, `*.otf` | `public, max-age=31536000, immutable` | guessed |
-| JSON | `--include '*.json'` excluding package/config files | `public, max-age=86400` | `application/json; charset=utf-8` |
-| XML | `--include '*.xml'` | `public, max-age=86400` | `text/xml; charset=utf-8` |
-| Text | `robots.txt`, `*.txt`, `.nojekyll` | `public, max-age=86400` | `text/plain; charset=utf-8` |
-| Web manifest | `*.webmanifest` | `public, max-age=86400` | `application/manifest+json` |
-| Remaining website files | catch-all sync | default | excludes source, config, Markdown, package files, tooling, tests, and workflow directories |
-
-The deploy excludes source/tooling directories such as `.git/`, `.github/`, `src/`, `scripts/`, `test/`, `e2e/`, `node_modules/`, `schemas/`, `builds/`, `runbooks/`, and configuration files. Published output is a static website artifact set, not the full repository.
+| Host | GitHub Pages |
+| Source | Configured GitHub Pages source |
+| Published output | Static root pages, `news/` articles, and `docs/` reports |
+| Page generation | `npm run prebuild` generates indexes and sitemap, then ensures all published HTML includes Cloudflare Web Analytics. |
+| Deployment verification | Confirm the GitHub Pages deployment completes and serves the updated static pages. |
 
 ---
 
@@ -895,7 +874,7 @@ The deploy excludes source/tooling directories such as `.git/`, `.github/`, `src
 | Sanitized structure | Markdown rendering uses explicit plugin configuration and artifact cleanup. |
 | Static delivery | No server-side execution or database in published site. |
 | Public-data boundary | EP MCP / IMF / World Bank public sources only; no private MEP profiling. |
-| Supply chain | Node 26, pinned GitHub actions, S3 deploy via OIDC, SLSA/npm provenance elsewhere in release pipeline. |
+| Supply chain | Node 26, pinned GitHub actions, GitHub Pages static publication, SLSA/npm provenance elsewhere in the release pipeline. |
 
 ---
 
@@ -909,8 +888,8 @@ The deploy excludes source/tooling directories such as `.git/`, `.github/`, `src
 6. Inspect `news/<slug>.en.md` for provenance and artifact order.
 7. Inspect `news/<slug>-en.html` for metadata, header, language switcher, TOC, source Markdown link, footer, and diagram rendering.
 8. Run `npm run generate-news-indexes` and `npm run generate-sitemap` through `npm run prebuild` before deployment.
-9. Deploy through `.github/workflows/deploy-s3.yml`, not by manually uploading files.
-10. Verify CloudFront invalidation completes after S3 sync.
+9. Publish the generated static output through the GitHub Pages disaster-recovery path.
+10. Verify the GitHub Pages deployment completes and serves the updated HTML.
 
 ---
 
