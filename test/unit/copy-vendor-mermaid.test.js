@@ -21,6 +21,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import * as esbuild from 'esbuild';
 
 const __filename = fileURLToPath(import.meta.url);
 const REPO_ROOT = path.resolve(path.dirname(__filename), '..', '..');
@@ -64,32 +65,20 @@ describe('copy-vendor mermaid bundle contract', () => {
     expect(fs.existsSync(chunksDir)).toBe(false);
   });
 
-  it('contains no external module imports (no static "./chunks/" or http URLs)', () => {
+  it('contains no external module imports', () => {
     const source = fs.readFileSync(BUNDLE, 'utf8');
-    // Real ESM static imports always look like `import … from "…"` /
-    // `from'…'`. Match either quoting style; whitespace-tolerant.
-    const importFromRe = /\bfrom\s*["']([^"']+)["']/g;
-    const externalImports = [];
-    let m;
-    while ((m = importFromRe.exec(source)) !== null) {
-      const spec = m[1];
-      // The bundle still contains string-literal occurrences of the word
-      // "import" inside identifiers and error messages; only real specifiers
-      // (starting with ./ ../ / or a URL/bare-name) should fail this test.
-      if (
-        spec.startsWith('./') ||
-        spec.startsWith('../') ||
-        spec.startsWith('/') ||
-        spec.startsWith('http://') ||
-        spec.startsWith('https://') ||
-        // Bare specifiers — these would mean esbuild failed to resolve a
-        // node_modules dep.
-        /^[a-zA-Z@]/.test(spec)
-      ) {
-        externalImports.push(spec);
-      }
-    }
-    expect(externalImports).toEqual([]);
+    const result = esbuild.buildSync({
+      entryPoints: [BUNDLE],
+      bundle: true,
+      external: ['*'],
+      format: 'esm',
+      platform: 'browser',
+      write: false,
+      metafile: true,
+      logLevel: 'silent',
+    });
+    expect(Object.values(result.metafile.inputs).flatMap((input) => input.imports)).toEqual([]);
+    expect(source).not.toMatch(/\bimport\s*\(/);
   });
 
   it('exports a default object with mermaid v11 API surface', async () => {
@@ -101,6 +90,17 @@ describe('copy-vendor mermaid bundle contract', () => {
     expect(typeof mod.default.run).toBe('function');
     expect(typeof mod.default.render).toBe('function');
     expect(typeof mod.default.parse).toBe('function');
+  }, 30_000);
+
+  it('loads diagram implementations without external chunks', async () => {
+    const { default: mermaid } = await import(`file://${BUNDLE}`);
+    for (const [source, diagramType] of [
+      ['graph TD; A-->B', 'flowchart-v2'],
+      ['sequenceDiagram\nAlice->>Bob: Hello', 'sequence'],
+      ['pie\n"Example": 1', 'pie'],
+    ]) {
+      expect((await mermaid.parse(source)).diagramType).toBe(diagramType);
+    }
   }, 30_000);
 
   // REUSE-IgnoreStart

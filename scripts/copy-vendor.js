@@ -14,7 +14,7 @@
  *   - d3                        → js/vendor/d3.min.js
  *   - mermaid                   → js/vendor/mermaid/mermaid.esm.min.mjs
  *
- * Mermaid is special: v11+ ships as a **code-split ESM bundle**. The entry
+ * Mermaid is special: its prebuilt entry ships as a code-split ESM bundle.
  * `mermaid.esm.min.mjs` (28 KB) statically imports 81 diagram-specific chunks
  * from `dist/chunks/mermaid.esm.min/*.mjs`. Empirically (May 2026), serving
  * those chunks through S3 + CloudFront has been unreliable — the entry returns
@@ -26,8 +26,7 @@
  * The output is written to the same path / filename that the loader and the
  * existing article HTML already reference (`mermaid.esm.min.mjs`), so the
  * loader (`js/mermaid-init.js`) and the generated articles continue to work
- * unchanged — only the file's content changes (3.2 MB self-contained vs.
- * 28 KB entry-plus-81-chunks).
+ * unchanged — only the file's content changes.
  *
  * Idempotent: rerunning overwrites prior copies and leaves licenses in place;
  * stale `chunks/` directories from prior layouts are pruned.
@@ -132,7 +131,7 @@ function copyOrFail(label, srcRel, dstRel, license) {
 function copyMermaid() {
   const mermaidDist = path.join(NODE_MODULES, 'mermaid', 'dist');
   const target = path.join(VENDOR_DIR, 'mermaid');
-  const entryPoint = path.join(mermaidDist, 'mermaid.esm.min.mjs');
+  const entryPoint = path.join(mermaidDist, 'index.js');
   if (!existsSync(entryPoint)) {
     process.stdout.write(
       '  ⚠ mermaid not installed (devDependency); skipping diagram bundle.\n',
@@ -146,6 +145,8 @@ function copyMermaid() {
   // static and dynamic `import` from the entry and inlines the transitive
   // closure, so the resulting file has no external module references —
   // exactly what the static-site origin needs.
+  // The prebuilt ESM entry uses computed chunk URLs in Mermaid 13, which
+  // esbuild cannot resolve; the package entry uses literal imports instead.
   //
   // We write the output under the same filename the loader and existing
   // article HTML already reference (`mermaid.esm.min.mjs`), so this script
@@ -189,7 +190,7 @@ function copyMermaid() {
     process.stderr.write(
       `error: mermaid bundle failed: ${err && err.message ? err.message : err}\n` +
         '       Check that node_modules/mermaid is installed (run `npm ci`) and that\n' +
-        '       esbuild can resolve the ESM entry point at node_modules/mermaid/dist/mermaid.esm.min.mjs.\n',
+        '       esbuild can resolve the package entry point at node_modules/mermaid/dist/index.js.\n',
     );
     process.exit(1);
   }
