@@ -96,17 +96,17 @@ jobs:
             echo "❌ js/vendor/mermaid/chunks/ exists — the bundle must be self-contained, no chunks shipped"
             exit 1
           fi
-          # Bundle must be fully self-contained — no external module specifiers.
-          # A minified esbuild bundle should not contain `from './chunks/...'`,
-          # `from '../...'`, `from 'http...'` or bare-name imports like
-          # `from 'dagre-d3'`. This grep uses \b word boundary to avoid matching
-          # string-literal occurrences that aren't real import statements.
-          # The unit test (copy-vendor-mermaid.test.js) performs a more precise
-          # regex-based check; this is a fast-fail CI smoke test.
-          if grep -qP "\bfrom\s*[\"'](\.\/chunks\/|\.\.\/|https?:\/\/|[a-zA-Z@])" "$BUNDLE"; then
-            echo "❌ $BUNDLE contains external module imports — esbuild bundling did not inline everything"
-            exit 1
-          fi
+          # Use esbuild to identify static imports without mistaking minified
+          # property names for import statements; reject computed imports too.
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            import * as esbuild from "esbuild";
+            const bundle = process.argv[1];
+            const result = esbuild.buildSync({ entryPoints: [bundle], bundle: true, external: ["*"], format: "esm", platform: "browser", write: false, metafile: true, logLevel: "silent" });
+            if (Object.values(result.metafile.inputs).some(input => input.imports.length) || /\bimport\s*\(/.test(readFileSync(bundle, "utf8"))) {
+              throw new Error(bundle + " contains external module imports");
+            }
+          ' "$BUNDLE"
           echo "✅ Mermaid bundle OK: ${BUNDLE} ($(($SIZE / 1024)) KB, self-contained)"
 
       - name: Generate responsive image variants
