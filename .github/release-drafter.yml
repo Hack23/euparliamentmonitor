@@ -4,81 +4,124 @@ tag-template: "$RESOLVED_VERSION"
 # Categories match exactly with PR labels from labeler.yml
 categories:
   - title: "🚀 New Features"
-    labels:
-      - "feature"
-      - "enhancement"
+    when:
+      labels:
+        - "feature"
+        - "enhancement"
 
   - title: "🌍 EU Parliament Integration"
-    labels:
-      - "mcp-integration"
-      - "news"
-      - "content"
+    when:
+      labels:
+        - "mcp-integration"
+        - "news"
+        - "content"
 
   - title: "🌐 Multi-language Support"
-    labels:
-      - "i18n"
-      - "translation"
+    when:
+      labels:
+        - "i18n"
+        - "translation"
 
   - title: "🎨 UI/UX Improvements"
-    labels:
-      - "ui"
-      - "design"
-      - "style"
+    when:
+      labels:
+        - "ui"
+        - "design"
+        - "style"
 
   - title: "🏗️ Infrastructure & Performance"
-    labels:
-      - "infrastructure"
-      - "performance"
-      - "config"
+    when:
+      labels:
+        - "infrastructure"
+        - "performance"
+        - "config"
 
   - title: "🔄 Code Quality & Refactoring"
-    labels:
-      - "refactor"
-      - "testing"
+    when:
+      labels:
+        - "refactor"
+        - "testing"
 
   - title: "🔒 Security & Compliance"
-    labels:
-      - "security"
+    when:
+      label: "security"
 
   - title: "📝 Documentation"
-    labels:
-      - "documentation"
+    when:
+      label: "documentation"
 
   - title: "📦 Dependencies"
-    labels:
-      - "dependencies"
-      - "javascript"
-      - "github_actions"
+    when:
+      labels:
+        - "dependencies"
+        - "javascript"
+        - "github_actions"
 
   - title: "🐛 Bug Fixes"
-    labels:
-      - "bug"
-      - "fix"
+    when:
+      labels:
+        - "bug"
+        - "fix"
 
   - title: "🧪 Test Coverage Improvements"
-    labels:
-      - "test-coverage-impact"
-      - "needs-tests"
-      - "e2e"
+    when:
+      labels:
+        - "test-coverage-impact"
+        - "needs-tests"
+        - "e2e"
 
   - title: "🤖 Custom Agent Updates"
-    labels:
-      - "agents"
-      - "agent-task"
-      - "agent-news"
-      - "agent-frontend"
-      - "agent-data"
-      - "agent-devops"
-      - "agent-security"
-      - "agent-docs"
-      - "agent-quality"
+    when:
+      labels:
+        - "agents"
+        - "agent-task"
+        - "agent-news"
+        - "agent-frontend"
+        - "agent-data"
+        - "agent-devops"
+        - "agent-security"
+        - "agent-docs"
+        - "agent-quality"
 
   - title: "⚙️ Component Updates"
-    labels:
-      - "workflows"
-      - "scripts"
+    when:
+      labels:
+        - "workflows"
+        - "scripts"
 
-change-template: "- $TITLE @$AUTHOR (#$NUMBER)"
+  - type: "version-resolver"
+    semver-increment: "major"
+    when:
+      labels:
+        - "major"
+        - "breaking"
+
+  - type: "version-resolver"
+    semver-increment: "minor"
+    when:
+      labels:
+        - "feature"
+        - "enhancement"
+        - "news"
+        - "mcp-integration"
+        - "i18n"
+
+  - type: "version-resolver"
+    semver-increment: "patch"
+    when:
+      labels:
+        - "bug"
+        - "fix"
+        - "security"
+        - "dependencies"
+        - "documentation"
+        - "performance"
+        - "refactor"
+
+  - type: "version-resolver"
+    semver-increment: "patch"
+
+change-template: "- $CHANGE_TITLE ($CHANGE_REFERENCE) $CHANGE_AUTHORS"
 change-title-escapes: '\<*_&' # Escape markdown special characters
 
 template: |
@@ -178,26 +221,3 @@ template: |
   $CONTRIBUTORS
 
   **Full Changelog**: https://github.com/Hack23/euparliamentmonitor/compare/$PREVIOUS_TAG...$RESOLVED_VERSION
-
-version-resolver:
-  major:
-    labels:
-      - "major"
-      - "breaking"
-  minor:
-    labels:
-      - "feature"
-      - "enhancement"
-      - "news"
-      - "mcp-integration"
-      - "i18n"
-  patch:
-    labels:
-      - "bug"
-      - "fix"
-      - "security"
-      - "dependencies"
-      - "documentation"
-      - "performance"
-      - "refactor"
-  default: patch
