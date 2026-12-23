@@ -1,7 +1,7 @@
 {
   "config": {
     "argv": [
-      "/__t/node/26.13.1/x64/bin/node",
+      "/__t/node/26.15.0/x64/bin/node",
       "/__w/euparliamentmonitor/euparliamentmonitor/node_modules/.bin/playwright",
       "test",
       "e2e/tests/homepage.spec.js"
@@ -19,24 +19,24 @@
     "maxFailures": 0,
     "metadata": {
       "ci": {
-        "commitHref": "https://github.com/Hack23/euparliamentmonitor/commit/351ccf2e532682701bb2794dd4a8442443f225a5",
-        "commitHash": "351ccf2e532682701bb2794dd4a8442443f225a5",
-        "buildHref": "https://github.com/Hack23/euparliamentmonitor/actions/runs/49556203273"
+        "commitHref": "https://github.com/Hack23/euparliamentmonitor/commit/85db69f0f35fe83dea8a1d6ed4cd444c6816bf65",
+        "commitHash": "85db69f0f35fe83dea8a1d6ed4cd444c6816bf65",
+        "buildHref": "https://github.com/Hack23/euparliamentmonitor/actions/runs/51307517772"
       },
       "gitCommit": {
-        "shortHash": "351ccf2e53",
-        "hash": "351ccf2e532682701bb2794dd4a8442443f225a5",
-        "subject": "test: account for Cloudflare analytics in sitemap (#2896)",
-        "body": "test: account for Cloudflare analytics in sitemap (#2896)\n\nCo-authored-by: pethers <1726836+pethers@users.noreply.github.com>\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>",
+        "shortHash": "85db69f0f3",
+        "hash": "85db69f0f35fe83dea8a1d6ed4cd444c6816bf65",
+        "subject": "build(deps): bump release-drafter/release-drafter from 7.11.0 to 8.0.0 (#2902)",
+        "body": "build(deps): bump release-drafter/release-drafter from 7.11.0 to 8.0.0 (#2902)\n\n* build(deps): bump release-drafter/release-drafter from 7.11.0 to 8.0.0\n\nBumps [release-drafter/release-drafter](https://github.com/release-drafter/release-drafter) from 7.11.0 to 8.0.0.\n- [Release notes](https://github.com/release-drafter/release-drafter/releases)\n- [Commits](https://github.com/release-drafter/release-drafter/compare/d1a19e60e81a7e650d00a7de9277f87e439117ea...219950ee989b0cc9e6515de35a006bb6686309b7)\n\n---\nupdated-dependencies:\n- dependency-name: release-drafter/release-drafter\n  dependency-version: 8.0.0\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\n\n* Fix Mermaid bundling and fast-check property tests\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>\n\n* Migrate Release Drafter config to v8 syntax\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>\n\n---------\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>\nCo-authored-by: James Pether Sörling <pethers@users.noreply.github.com>\nCo-authored-by: pethers <1726836+pethers@users.noreply.github.com>\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>",
         "author": {
-          "name": "James Pether Sörling",
-          "email": "pethers@users.noreply.github.com",
-          "time": 1797342804000
+          "name": "dependabot[bot]",
+          "email": "49699333+dependabot[bot]@users.noreply.github.com",
+          "time": 1798021007000
         },
         "committer": {
           "name": "GitHub",
           "email": "noreply@github.com",
-          "time": 1797342804000
+          "time": 1798021007000
         },
         "branch": "main"
       },
@@ -50,24 +50,24 @@
         "retries": 2,
         "metadata": {
           "ci": {
-            "commitHref": "https://github.com/Hack23/euparliamentmonitor/commit/351ccf2e532682701bb2794dd4a8442443f225a5",
-            "commitHash": "351ccf2e532682701bb2794dd4a8442443f225a5",
-            "buildHref": "https://github.com/Hack23/euparliamentmonitor/actions/runs/49556203273"
+            "commitHref": "https://github.com/Hack23/euparliamentmonitor/commit/85db69f0f35fe83dea8a1d6ed4cd444c6816bf65",
+            "commitHash": "85db69f0f35fe83dea8a1d6ed4cd444c6816bf65",
+            "buildHref": "https://github.com/Hack23/euparliamentmonitor/actions/runs/51307517772"
           },
           "gitCommit": {
-            "shortHash": "351ccf2e53",
-            "hash": "351ccf2e532682701bb2794dd4a8442443f225a5",
-            "subject": "test: account for Cloudflare analytics in sitemap (#2896)",
-            "body": "test: account for Cloudflare analytics in sitemap (#2896)\n\nCo-authored-by: pethers <1726836+pethers@users.noreply.github.com>\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>",
+            "shortHash": "85db69f0f3",
+            "hash": "85db69f0f35fe83dea8a1d6ed4cd444c6816bf65",
+            "subject": "build(deps): bump release-drafter/release-drafter from 7.11.0 to 8.0.0 (#2902)",
+            "body": "build(deps): bump release-drafter/release-drafter from 7.11.0 to 8.0.0 (#2902)\n\n* build(deps): bump release-drafter/release-drafter from 7.11.0 to 8.0.0\n\nBumps [release-drafter/release-drafter](https://github.com/release-drafter/release-drafter) from 7.11.0 to 8.0.0.\n- [Release notes](https://github.com/release-drafter/release-drafter/releases)\n- [Commits](https://github.com/release-drafter/release-drafter/compare/d1a19e60e81a7e650d00a7de9277f87e439117ea...219950ee989b0cc9e6515de35a006bb6686309b7)\n\n---\nupdated-dependencies:\n- dependency-name: release-drafter/release-drafter\n  dependency-version: 8.0.0\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\n\n* Fix Mermaid bundling and fast-check property tests\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>\n\n* Migrate Release Drafter config to v8 syntax\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>\n\n---------\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>\nCo-authored-by: James Pether Sörling <pethers@users.noreply.github.com>\nCo-authored-by: pethers <1726836+pethers@users.noreply.github.com>\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>",
             "author": {
-              "name": "James Pether Sörling",
-              "email": "pethers@users.noreply.github.com",
-              "time": 1797342804000
+              "name": "dependabot[bot]",
+              "email": "49699333+dependabot[bot]@users.noreply.github.com",
+              "time": 1798021007000
             },
             "committer": {
               "name": "GitHub",
               "email": "noreply@github.com",
-              "time": 1797342804000
+              "time": 1798021007000
             },
             "branch": "main"
           },
@@ -92,24 +92,24 @@
         "retries": 2,
         "metadata": {
           "ci": {
-            "commitHref": "https://github.com/Hack23/euparliamentmonitor/commit/351ccf2e532682701bb2794dd4a8442443f225a5",
-            "commitHash": "351ccf2e532682701bb2794dd4a8442443f225a5",
-            "buildHref": "https://github.com/Hack23/euparliamentmonitor/actions/runs/49556203273"
+            "commitHref": "https://github.com/Hack23/euparliamentmonitor/commit/85db69f0f35fe83dea8a1d6ed4cd444c6816bf65",
+            "commitHash": "85db69f0f35fe83dea8a1d6ed4cd444c6816bf65",
+            "buildHref": "https://github.com/Hack23/euparliamentmonitor/actions/runs/51307517772"
           },
           "gitCommit": {
-            "shortHash": "351ccf2e53",
-            "hash": "351ccf2e532682701bb2794dd4a8442443f225a5",
-            "subject": "test: account for Cloudflare analytics in sitemap (#2896)",
-            "body": "test: account for Cloudflare analytics in sitemap (#2896)\n\nCo-authored-by: pethers <1726836+pethers@users.noreply.github.com>\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>",
+            "shortHash": "85db69f0f3",
+            "hash": "85db69f0f35fe83dea8a1d6ed4cd444c6816bf65",
+            "subject": "build(deps): bump release-drafter/release-drafter from 7.11.0 to 8.0.0 (#2902)",
+            "body": "build(deps): bump release-drafter/release-drafter from 7.11.0 to 8.0.0 (#2902)\n\n* build(deps): bump release-drafter/release-drafter from 7.11.0 to 8.0.0\n\nBumps [release-drafter/release-drafter](https://github.com/release-drafter/release-drafter) from 7.11.0 to 8.0.0.\n- [Release notes](https://github.com/release-drafter/release-drafter/releases)\n- [Commits](https://github.com/release-drafter/release-drafter/compare/d1a19e60e81a7e650d00a7de9277f87e439117ea...219950ee989b0cc9e6515de35a006bb6686309b7)\n\n---\nupdated-dependencies:\n- dependency-name: release-drafter/release-drafter\n  dependency-version: 8.0.0\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\n\n* Fix Mermaid bundling and fast-check property tests\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>\n\n* Migrate Release Drafter config to v8 syntax\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>\n\n---------\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>\nCo-authored-by: James Pether Sörling <pethers@users.noreply.github.com>\nCo-authored-by: pethers <1726836+pethers@users.noreply.github.com>\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>",
             "author": {
-              "name": "James Pether Sörling",
-              "email": "pethers@users.noreply.github.com",
-              "time": 1797342804000
+              "name": "dependabot[bot]",
+              "email": "49699333+dependabot[bot]@users.noreply.github.com",
+              "time": 1798021007000
             },
             "committer": {
               "name": "GitHub",
               "email": "noreply@github.com",
-              "time": 1797342804000
+              "time": 1798021007000
             },
             "branch": "main"
           },
@@ -126,7 +126,7 @@
           "trace": "on-first-retry",
           "screenshot": "only-on-failure",
           "video": "retain-on-failure",
-          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
           "viewport": {
             "width": 1280,
             "height": 720
@@ -179,7 +179,7 @@
     "tags": [],
     "updateSnapshots": "default",
     "updateSourceMethod": "patch",
-    "version": "1.66.0",
+    "version": "1.66.1",
     "workers": 3,
     "webServer": {
       "command": "npm run serve",
@@ -218,12 +218,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2312,
+                      "duration": 906,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:01:31.594Z",
+                      "startTime": "2026-12-23T10:26:23.677Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -252,12 +252,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 2403,
+                      "duration": 974,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:01:31.580Z",
+                      "startTime": "2026-12-23T10:26:23.557Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -286,12 +286,12 @@
                       "workerIndex": 2,
                       "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 2199,
+                      "duration": 783,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:01:31.638Z",
+                      "startTime": "2026-12-23T10:26:23.624Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -320,12 +320,12 @@
                       "workerIndex": 2,
                       "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 622,
+                      "duration": 800,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:01:33.963Z",
+                      "startTime": "2026-12-23T10:26:24.512Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -351,15 +351,15 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 661,
+                      "duration": 756,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:01:34.014Z",
+                      "startTime": "2026-12-23T10:26:24.632Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -385,15 +385,15 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 651,
+                      "duration": 726,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-15T14:01:34.083Z",
+                      "startTime": "2026-12-23T10:26:24.747Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -413,8 +413,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-15T14:01:31.070Z",
-    "duration": 3714.7850000000003,
+    "startTime": "2026-12-23T10:26:22.729Z",
+    "duration": 2787.987,
     "expected": 6,
     "skipped": 0,
     "unexpected": 0,
