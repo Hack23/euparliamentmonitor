@@ -210,8 +210,8 @@
     "worldbank-mcp": "1.0.1"
   },
   "overrides": {
-    "glob": "14.0.6",
-    "minimatch": "11.0.22",
+    "glob": "15.0.20",
+    "minimatch": "11.0.31",
     "js-yaml": "5.2.2",
     "flatted": "3.4.2",
     "path-to-regexp": "8.4.2",
@@ -220,7 +220,7 @@
     "uuid": "14.0.1",
     "qs": "6.17.0",
     "axios": "1.22.0",
-    "ws": "8.23.0",
+    "ws": "8.23.4",
     "typedoc": {
       "markdown-it": "14.3.3",
       "minimatch": "10.2.6"
