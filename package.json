@@ -175,7 +175,7 @@
     "eslint-plugin-sonarjs": "4.2.3",
     "fast-check": "5.0.1",
     "happy-dom": "21.0.4",
-    "html-minifier-terser": "7.2.0",
+    "html-minifier-terser": "8.0.0",
     "htmlhint": "1.9.2",
     "husky": "9.1.7",
     "jscpd": "5.4.4",
