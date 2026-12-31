@@ -19,24 +19,24 @@
     "maxFailures": 0,
     "metadata": {
       "ci": {
-        "commitHref": "https://github.com/Hack23/euparliamentmonitor/commit/c1176d2fdc1d1f7cbae027c8d5920b0e4a938165",
-        "commitHash": "c1176d2fdc1d1f7cbae027c8d5920b0e4a938165",
-        "buildHref": "https://github.com/Hack23/euparliamentmonitor/actions/runs/52939082157"
+        "commitHref": "https://github.com/Hack23/euparliamentmonitor/commit/135b1964ad01a8f5477b7afe1acad9329f986033",
+        "commitHash": "135b1964ad01a8f5477b7afe1acad9329f986033",
+        "buildHref": "https://github.com/Hack23/euparliamentmonitor/actions/runs/52949495907"
       },
       "gitCommit": {
-        "shortHash": "c1176d2fdc",
-        "hash": "c1176d2fdc1d1f7cbae027c8d5920b0e4a938165",
-        "subject": "docs: refresh current stack references (#2911)",
-        "body": "docs: refresh current stack references (#2911)\n\n* docs: refresh current stack references\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>\nAgent-Logs-Url: https://github.com/copilot/tasks/3b994815-7f74-4ee2-a569-91e5c6a92c6b\n\n* build: declare TypeScript 6 directly\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>\nAgent-Logs-Url: https://github.com/copilot/tasks/3b994815-7f74-4ee2-a569-91e5c6a92c6b\n\n---------\n\nCo-authored-by: pethers <1726836+pethers@users.noreply.github.com>\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>",
+        "shortHash": "135b1964ad",
+        "hash": "135b1964ad01a8f5477b7afe1acad9329f986033",
+        "subject": "fix: update vulnerable dependency overrides (#2913)",
+        "body": "fix: update vulnerable dependency overrides (#2913)\n\nAgent-Logs-Url: https://github.com/copilot/tasks/5c28136a-b8fc-4f5e-9eb1-1f0d63fdea2b\n\nCo-authored-by: pethers <1726836+pethers@users.noreply.github.com>\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>",
         "author": {
           "name": "James Pether Sörling",
           "email": "pethers@users.noreply.github.com",
-          "time": 1798707855000
+          "time": 1798713372000
         },
         "committer": {
           "name": "GitHub",
           "email": "noreply@github.com",
-          "time": 1798707855000
+          "time": 1798713372000
         },
         "branch": "main"
       },
@@ -50,24 +50,24 @@
         "retries": 2,
         "metadata": {
           "ci": {
-            "commitHref": "https://github.com/Hack23/euparliamentmonitor/commit/c1176d2fdc1d1f7cbae027c8d5920b0e4a938165",
-            "commitHash": "c1176d2fdc1d1f7cbae027c8d5920b0e4a938165",
-            "buildHref": "https://github.com/Hack23/euparliamentmonitor/actions/runs/52939082157"
+            "commitHref": "https://github.com/Hack23/euparliamentmonitor/commit/135b1964ad01a8f5477b7afe1acad9329f986033",
+            "commitHash": "135b1964ad01a8f5477b7afe1acad9329f986033",
+            "buildHref": "https://github.com/Hack23/euparliamentmonitor/actions/runs/52949495907"
           },
           "gitCommit": {
-            "shortHash": "c1176d2fdc",
-            "hash": "c1176d2fdc1d1f7cbae027c8d5920b0e4a938165",
-            "subject": "docs: refresh current stack references (#2911)",
-            "body": "docs: refresh current stack references (#2911)\n\n* docs: refresh current stack references\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>\nAgent-Logs-Url: https://github.com/copilot/tasks/3b994815-7f74-4ee2-a569-91e5c6a92c6b\n\n* build: declare TypeScript 6 directly\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>\nAgent-Logs-Url: https://github.com/copilot/tasks/3b994815-7f74-4ee2-a569-91e5c6a92c6b\n\n---------\n\nCo-authored-by: pethers <1726836+pethers@users.noreply.github.com>\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>",
+            "shortHash": "135b1964ad",
+            "hash": "135b1964ad01a8f5477b7afe1acad9329f986033",
+            "subject": "fix: update vulnerable dependency overrides (#2913)",
+            "body": "fix: update vulnerable dependency overrides (#2913)\n\nAgent-Logs-Url: https://github.com/copilot/tasks/5c28136a-b8fc-4f5e-9eb1-1f0d63fdea2b\n\nCo-authored-by: pethers <1726836+pethers@users.noreply.github.com>\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>",
             "author": {
               "name": "James Pether Sörling",
               "email": "pethers@users.noreply.github.com",
-              "time": 1798707855000
+              "time": 1798713372000
             },
             "committer": {
               "name": "GitHub",
               "email": "noreply@github.com",
-              "time": 1798707855000
+              "time": 1798713372000
             },
             "branch": "main"
           },
@@ -92,24 +92,24 @@
         "retries": 2,
         "metadata": {
           "ci": {
-            "commitHref": "https://github.com/Hack23/euparliamentmonitor/commit/c1176d2fdc1d1f7cbae027c8d5920b0e4a938165",
-            "commitHash": "c1176d2fdc1d1f7cbae027c8d5920b0e4a938165",
-            "buildHref": "https://github.com/Hack23/euparliamentmonitor/actions/runs/52939082157"
+            "commitHref": "https://github.com/Hack23/euparliamentmonitor/commit/135b1964ad01a8f5477b7afe1acad9329f986033",
+            "commitHash": "135b1964ad01a8f5477b7afe1acad9329f986033",
+            "buildHref": "https://github.com/Hack23/euparliamentmonitor/actions/runs/52949495907"
           },
           "gitCommit": {
-            "shortHash": "c1176d2fdc",
-            "hash": "c1176d2fdc1d1f7cbae027c8d5920b0e4a938165",
-            "subject": "docs: refresh current stack references (#2911)",
-            "body": "docs: refresh current stack references (#2911)\n\n* docs: refresh current stack references\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>\nAgent-Logs-Url: https://github.com/copilot/tasks/3b994815-7f74-4ee2-a569-91e5c6a92c6b\n\n* build: declare TypeScript 6 directly\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>\nAgent-Logs-Url: https://github.com/copilot/tasks/3b994815-7f74-4ee2-a569-91e5c6a92c6b\n\n---------\n\nCo-authored-by: pethers <1726836+pethers@users.noreply.github.com>\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>",
+            "shortHash": "135b1964ad",
+            "hash": "135b1964ad01a8f5477b7afe1acad9329f986033",
+            "subject": "fix: update vulnerable dependency overrides (#2913)",
+            "body": "fix: update vulnerable dependency overrides (#2913)\n\nAgent-Logs-Url: https://github.com/copilot/tasks/5c28136a-b8fc-4f5e-9eb1-1f0d63fdea2b\n\nCo-authored-by: pethers <1726836+pethers@users.noreply.github.com>\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>",
             "author": {
               "name": "James Pether Sörling",
               "email": "pethers@users.noreply.github.com",
-              "time": 1798707855000
+              "time": 1798713372000
             },
             "committer": {
               "name": "GitHub",
               "email": "noreply@github.com",
-              "time": 1798707855000
+              "time": 1798713372000
             },
             "branch": "main"
           },
@@ -218,12 +218,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 927,
+                      "duration": 1045,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-31T09:31:50.736Z",
+                      "startTime": "2026-12-31T10:48:36.268Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -252,12 +252,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 895,
+                      "duration": 1091,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-31T09:31:50.731Z",
+                      "startTime": "2026-12-31T10:48:36.312Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -286,12 +286,12 @@
                       "workerIndex": 2,
                       "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 793,
+                      "duration": 932,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-31T09:31:50.813Z",
+                      "startTime": "2026-12-31T10:48:36.378Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -317,15 +317,15 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 821,
+                      "duration": 1022,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-31T09:31:51.744Z",
+                      "startTime": "2026-12-31T10:48:37.464Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -351,15 +351,15 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 827,
+                      "duration": 915,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-31T09:31:51.776Z",
+                      "startTime": "2026-12-31T10:48:37.474Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -385,15 +385,15 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 715,
+                      "duration": 930,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-31T09:31:51.804Z",
+                      "startTime": "2026-12-31T10:48:37.550Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -413,8 +413,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-31T09:31:49.881Z",
-    "duration": 2783.005,
+    "startTime": "2026-12-31T10:48:35.311Z",
+    "duration": 3236.462,
     "expected": 6,
     "skipped": 0,
     "unexpected": 0,

@@ -1,16 +1,16 @@
-<testsuites id="" name="" tests="6" failures="0" skipped="0" errors="0" time="2.783005">
-<testsuite name="tests/homepage.spec.js" timestamp="2026-12-31T09:31:50.317Z" hostname="chromium" tests="6" failures="0" skipped="0" time="4.978" errors="0">
-<testcase name="Homepage › should load successfully" classname="tests/homepage.spec.js" time="0.927">
+<testsuites id="" name="" tests="6" failures="0" skipped="0" errors="0" time="3.236462">
+<testsuite name="tests/homepage.spec.js" timestamp="2026-12-31T10:48:35.759Z" hostname="chromium" tests="6" failures="0" skipped="0" time="5.935" errors="0">
+<testcase name="Homepage › should load successfully" classname="tests/homepage.spec.js" time="1.045">
 </testcase>
-<testcase name="Homepage › should display navigation menu" classname="tests/homepage.spec.js" time="0.895">
+<testcase name="Homepage › should display navigation menu" classname="tests/homepage.spec.js" time="1.091">
 </testcase>
-<testcase name="Homepage › should display recent articles" classname="tests/homepage.spec.js" time="0.793">
+<testcase name="Homepage › should display recent articles" classname="tests/homepage.spec.js" time="0.932">
 </testcase>
-<testcase name="Homepage › should have working sitemap link" classname="tests/homepage.spec.js" time="0.821">
+<testcase name="Homepage › should have working sitemap link" classname="tests/homepage.spec.js" time="1.022">
 </testcase>
-<testcase name="Homepage › should have proper HTML structure" classname="tests/homepage.spec.js" time="0.827">
+<testcase name="Homepage › should have proper HTML structure" classname="tests/homepage.spec.js" time="0.915">
 </testcase>
-<testcase name="Homepage › should have SEO meta tags" classname="tests/homepage.spec.js" time="0.715">
+<testcase name="Homepage › should have SEO meta tags" classname="tests/homepage.spec.js" time="0.93">
 </testcase>
 </testsuite>
 </testsuites>
