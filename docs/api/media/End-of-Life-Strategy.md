@@ -16,7 +16,7 @@
   <a href="#"><img src="https://img.shields.io/badge/Review-Annual-orange?style=for-the-badge" alt="Review Cycle"/></a>
 </p>
 
-**📋 Document Owner:** CEO | **📄 Version:** 2.5 | **📅 Last Updated:** 2026-07-08 (UTC) | **📦 Release:** v1.0.27  
+**📋 Document Owner:** CEO | **📄 Version:** 2.6 | **📅 Last Updated:** 2026-12-31 (UTC) | **📦 Release:** v1.0.103
 **🔄 Review Cycle:** Annual (with quarterly delta scans) | **⏰ Next Review:** 2027-07-08
 **🏷️ Classification:** Public (Static Site European Parliament Intelligence Platform)
 
@@ -63,7 +63,7 @@
 
 ### 📋 Strategic Objective
 
-**EU Parliament Monitor** maintains a modern frontend-only static site architecture using HTML5, CSS3, and the Node.js 26 LTS toolchain for build and content generation. Node.js 26 is the current LTS release (April 2026), and the project tracks the Node.js release schedule by running **Node.js 26 nightly** CI compatibility tests ahead of Node.js 27's stabilization. This strategy ensures proactive lifecycle management of all technology components to prevent security exposure, maintain platform stability, and align with [Hack23 AB's Vulnerability Management Policy](https://github.com/Hack23/ISMS-PUBLIC/blob/main/Vulnerability_Management.md) **"Living on the Edge"** philosophy.
+**EU Parliament Monitor** maintains a modern frontend-only static site architecture using HTML5, CSS3, and the Node.js 26+ toolchain for build and content generation. Node.js 26 is the current LTS release (April 2026); the project uses Node.js 26 in its supported CI and runs **Node.js 27 nightly** compatibility tests ahead of Node.js 27's stabilization. This strategy ensures proactive lifecycle management of all technology components to prevent security exposure, maintain platform stability, and align with [Hack23 AB's Vulnerability Management Policy](https://github.com/Hack23/ISMS-PUBLIC/blob/main/Vulnerability_Management.md) **"Living on the Edge"** philosophy.
 
 This strategy aligns with the [Hack23 AB Secure Development Policy](https://github.com/Hack23/ISMS-PUBLIC/blob/main/Secure_Development_Policy.md) requirement for comprehensive lifecycle documentation.
 
@@ -89,11 +89,11 @@ Based on [Hack23 AB Classification Framework](https://github.com/Hack23/ISMS-PUB
 mindmap
   root((EU Parliament Monitor Stack))
     Runtime
-      Node.js 26.x LTS
+      Node.js 26+ (engines >=26)
         LTS Release Apr 2026
         EOL Apr 2029
-        Next Alpha Node.js 27
-        CI Testing Node.js 26 nightly
+        Node.js 27 Alpha (nightly CI)
+        CI Testing Node.js 27 nightly
       Browser Runtime
         Evergreen Updates
         No EOL
@@ -112,41 +112,41 @@ mindmap
         No EOL
         Progressive Enhancement
     Build and Tooling
-      TypeScript 6.0.2 (package alias) + TypeScript 7.0.1-rc compatibility build
-        Current Latest
+      TypeScript 6.0.3 (typescript dependency) + TypeScript 7.1.2 (typescript-7 alias used by build)
+        Configured compiler versions
         12-month major cycles
         Strict Mode Enabled
-      ESLint 10.6.0
-        Current Latest
+      ESLint 10.17.0
+        Configured package version
         Active
         Flat Config System
         sonarjs + security + jsdoc plugins
       HTMLHint 1.9.2
-        Current Stable
+        Configured package version
         Active
         HTML Validation
-      Prettier 3.9.4
+      Prettier 3.10.3
         Active
       TypeDoc 0.28.20
         API documentation
     Testing and Quality
-      Vitest 4.1.10
-        Current Latest
+      Vitest 5.1.2
+        Configured package version
         Active
         Native ESM Support
-        happy-dom 20.10.6
-      Playwright 1.61.1
-        Current Latest
+        happy-dom 21.0.4
+      Playwright 1.66.1
+        Configured package version
         Active
         E2E Testing
-        axe-core 4.12.1 (WCAG 2.1 AA)
+        @axe-core/playwright 4.14.1 (WCAG 2.1 AA)
     Visualization
-      Chart.js 4.5.1
+      Chart.js 4.6.4
         Vendored via copy-vendor
-      D3 7.9.0
+      D3 7.9.2
         Vendored via copy-vendor
     Data and Integration
-      EP MCP Server 1.4.54 (package dep; CI pins 1.4.54)
+      EP MCP Server 1.4.77 (package dep; workflow locks pin 1.4.54; Copilot setup pins 1.4.68)
         Active Development
         Hack23-maintained
         6 sliding + 7 fixed-window feeds
@@ -156,7 +156,7 @@ mindmap
       IMF SDMX 3.0 REST
         Native fetch client
         Monthly WEO+FM forecasts
-      gh-aw v0.82.3
+      gh-aw v1.0.1
         Pinned in compile workflow
       News Generation
         5-stage pipeline
@@ -169,22 +169,22 @@ mindmap
 | **Technology Category** | **Current Version**       | **Release Model**               | **EOL Timeline**   | **Migration Complexity**                                                                                                                                |
 | ----------------------- | ------------------------- | ------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **☕ Node.js Runtime**  | 26.x (LTS, `engines: >=26`) | Annual release (odd = Current, even = LTS) | **~Apr 2029** ✅ | [![Medium](https://img.shields.io/badge/Complexity-Medium-yellow?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)     |
-| **📝 TypeScript**       | 6.0.2 (package alias) + 7.0.1-rc compatibility | Major every ~12 months          | Active development | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
+| **📝 TypeScript**       | 6.0.3 standard dependency + 7.1.2 build alias | Major every ~12 months          | Active development | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
 | **📄 HTML5/CSS3**       | Living Standard           | Evergreen                       | N/A (Perpetual)    | [![None](https://img.shields.io/badge/Complexity-None-lightgrey?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)  |
-| **⚡ ESLint**           | 10.6.0                   | Major annually                  | Active development | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
-| **🧪 Vitest**           | 4.1.10                    | Major annually                  | Active development | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
-| **🔧 Playwright**       | 1.61.1                   | Monthly releases                | Active development | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
-| **📊 Chart.js**         | 4.5.1 (vendored)         | Annual majors                   | Active development | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
-| **📐 D3**               | 7.9.0 (vendored)         | Annual majors                   | Active development | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
+| **⚡ ESLint**           | 10.17.0                  | Major annually                  | Active development | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
+| **🧪 Vitest**           | 5.1.2                    | Major annually                  | Active development | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
+| **🔧 Playwright**       | 1.66.1                   | Monthly releases                | Active development | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
+| **📊 Chart.js**         | 4.6.4 (vendored)         | Annual majors                   | Active development | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
+| **📐 D3**               | 7.9.2 (vendored)         | Annual majors                   | Active development | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
 | **📚 TypeDoc**          | 0.28.20                  | Monthly minors                  | Active development | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
-| **🇪🇺 EP MCP Server**   | 1.4.54 (package dep; CI pins 1.4.54) | Hack23-maintained; tracks EP Open Data API | Active development | [![Medium](https://img.shields.io/badge/Complexity-Medium-yellow?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) |
+| **🇪🇺 EP MCP Server**   | 1.4.77 (package dep; workflow locks pin 1.4.54; Copilot setup pins 1.4.68) | Hack23-maintained; tracks EP Open Data API | Active development | [![Medium](https://img.shields.io/badge/Complexity-Medium-yellow?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) |
 | **🌍 World Bank MCP**   | 1.0.1 (optional dep)     | Biannual WDI refresh            | Active             | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
 | **💱 IMF SDMX 3.0 REST**| Native fetch client      | IMF-managed public API          | N/A (External API) | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
-| **🤖 gh-aw CLI**        | v0.82.3 (pinned `GH_AW_VERSION`) | Active development        | Active             | [![Medium](https://img.shields.io/badge/Complexity-Medium-yellow?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) |
+| **🤖 gh-aw CLI**        | v1.0.1 (pinned `GH_AW_VERSION`) | Active development        | Active             | [![Medium](https://img.shields.io/badge/Complexity-Medium-yellow?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) |
 | **☁️ AWS S3**           | Platform (Primary hosting)| Ongoing                         | N/A (Platform)     | [![None](https://img.shields.io/badge/Complexity-None-lightgrey?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)  |
 | **🌐 AWS CloudFront**   | Platform (Primary CDN)    | Ongoing                         | N/A (Platform)     | [![None](https://img.shields.io/badge/Complexity-None-lightgrey?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)  |
 | **📦 GitHub Pages**     | Alternative platform (fallback) | Ongoing                    | N/A (Platform)     | [![None](https://img.shields.io/badge/Complexity-None-lightgrey?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)  |
-| **📦 npm registry**     | Published package `euparliamentmonitor@1.0.27` | SemVer + SLSA L3 attestations | N/A (Registry) | [![None](https://img.shields.io/badge/Complexity-None-lightgrey?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)  |
+| **📦 npm registry**     | Published package `euparliamentmonitor@1.0.103` | SemVer + SLSA L3 attestations | N/A (Registry) | [![None](https://img.shields.io/badge/Complexity-None-lightgrey?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)  |
 | **⚙️ GitHub Actions**   | Platform (`ubuntu-26.04` runners) | Ongoing                   | N/A (Platform)     | [![None](https://img.shields.io/badge/Complexity-None-lightgrey?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)  |
 
 ---
@@ -261,8 +261,8 @@ gantt
 #### 🟢 Proactive Migration Triggers (Preferred)
 
 1. **✅ Completed:** Node.js 25 → Node.js 26 LTS — Upgraded upon Node.js 26 release (April/May 2026)
-2. **🔬 Active Now:** Node.js 26 Nightly CI — Running `26-nightly` compatibility tests in `test-and-report.yml`
-3. **📅 Node.js 27 Alpha Release:** October 2026 — Begin CI integration testing
+2. **🔬 Active Now:** Node.js 27 Nightly CI — Running `27.0.0-nightly` compatibility tests in `test-and-report.yml`
+3. **🔬 Node.js 27 Alpha Testing:** Started October 2026 — Validate compatibility alongside nightly CI
 3. **📅 Node.js 27 Current Release:** April 2027 — Begin migration planning
 4. **🛡️ Security Feature Advantages:** Enhanced security features in newer Node.js releases
 5. **⚡ Performance Improvements:** Significant V8 or runtime optimizations
@@ -294,7 +294,7 @@ flowchart TB
     end
 
     subgraph CURRENT["✅ Current Phase Validation (Apr 2027 – Oct 2027)"]
-        FULL_TEST["🧪 Full Test Suite<br/>• Unit + integration (5933+ tests)<br/>• E2E tests (Playwright 1.60.0)<br/>• HTML validation (HTMLHint)<br/>• Security scanning (CodeQL)<br/>• MCP contract tests (EP/IMF/WB)"]
+        FULL_TEST["🧪 Full Test Suite<br/>• Unit + integration (5933+ tests)<br/>• E2E tests (Playwright 1.66.1)<br/>• HTML validation (HTMLHint)<br/>• Security scanning (CodeQL)<br/>• MCP contract tests (EP/IMF/WB)"]
         NEWS_GEN["📰 News Generation Pipeline<br/>• 5-stage pipeline (fetch/transform/analysis/generate/output)<br/>• 8 strategies × 14 languages<br/>• EP/IMF/WB data fetching<br/>• AI-First 2-pass quality validation"]
         PERF_BENCH["📊 Performance Benchmarks<br/>• Build time comparison<br/>• News generation timing<br/>• Memory usage analysis<br/>• Bundle output validation"]
     end
@@ -334,21 +334,21 @@ flowchart TB
 
 | 📋 **Dependency** | 🔧 **Purpose** | 📊 **Risk Level** | 🔄 **Update Strategy** |
 |-------------------|---------------|-------------------|----------------------|
-| **Vitest** | Unit + integration testing (5933+ tests) | 🟢 Low | Dependabot auto-updates; pinned 4.1.7 |
-| **Playwright** | E2E + accessibility (1.60.0 + @axe-core/playwright 4.11.3) | 🟢 Low | Dependabot auto-updates |
-| **ESLint** | Code quality & security (10.4.1 + sonarjs 4.0.3 + security 4.0.0 + jsdoc 63.0.0) | 🟢 Low | Dependabot auto-updates |
-| **TypeScript** | Type-safe development (6.0.3, strict, ESM) | 🟢 Low | Dependabot auto-updates |
+| **Vitest** | Unit + integration testing (5933+ tests, 5.1.2) | 🟢 Low | Dependabot auto-updates |
+| **Playwright** | E2E + accessibility (1.66.1 + @axe-core/playwright 4.14.1) | 🟢 Low | Dependabot auto-updates |
+| **ESLint** | Code quality & security (10.17.0 + sonarjs 4.2.3 + security 4.2.1 + jsdoc 65.12.0) | 🟢 Low | Dependabot auto-updates |
+| **TypeScript** | Type-safe development (6.0.3 standard dependency; 7.1.2 build alias; strict, ESM) | 🟢 Low | Dependabot auto-updates |
 | **HTMLHint** | HTML validation (1.9.2) | 🟢 Low | Dependabot auto-updates |
-| **TypeDoc** | API documentation (0.28.19) | 🟢 Low | Manual major version review |
-| **Chart.js** | Dashboard visualizations (4.5.1, vendored) | 🟢 Low | Manual version bump + `npm run copy-vendor` |
-| **D3** | Advanced visualizations (7.9.0, vendored) | 🟢 Low | Manual version bump + `npm run copy-vendor` |
-| **EP MCP Server** | EU Parliament data (pinned 1.3.12) | 🟡 Moderate | Monitor Hack23/european-parliament-mcp releases; 1.2.13 (2026-04-23) added non-retryable UPSTREAM_404 for get_procedures, fixed search_documents envelope, enriched track_legislation timeline; 1.3.x series adds further feed hardening and tool coverage (current pin 1.3.12) |
+| **TypeDoc** | API documentation (0.28.20) | 🟢 Low | Manual major version review |
+| **Chart.js** | Dashboard visualizations (4.6.4, vendored) | 🟢 Low | Manual version bump + `npm run copy-vendor` |
+| **D3** | Advanced visualizations (7.9.2, vendored) | 🟢 Low | Manual version bump + `npm run copy-vendor` |
+| **EP MCP Server** | EU Parliament data (package dependency 1.4.77; workflow lockfiles 1.4.54; Copilot setup 1.4.68) | 🟡 Moderate | Monitor Hack23/European-Parliament-MCP-Server releases and keep package, workflow, and setup pins aligned |
 | **World Bank MCP** | Optional macro/WDI data (1.0.1) | 🟢 Low | Biannual WDI refresh cadence; optionalDependency |
 | **IMF SDMX 3.0 REST** | Native fetch client (WEO/FM forecasts) | 🟡 Moderate | No npm dep — depends on IMF API contract stability; monitored via integration tests |
-| **gh-aw CLI** | Agentic workflow compiler (pinned v0.77.3) | 🟡 Moderate | Review pin per workflow change; changes require re-compile of all .lock.yml |
-| **Prettier** | Code formatting (3.8.3) | 🟢 Low | Dependabot auto-updates |
+| **gh-aw CLI** | Agentic workflow compiler (pinned v1.0.1) | 🟡 Moderate | Review pin per workflow change; changes require re-compile of all .lock.yml |
+| **Prettier** | Code formatting (3.10.3) | 🟢 Low | Dependabot auto-updates |
 | **Husky** | Git hooks (9.1.7) | 🟢 Low | Dependabot auto-updates |
-| **jscpd** | Duplicate detection (4.0.9) | 🟢 Low | Dependabot auto-updates |
+| **jscpd** | Duplicate detection (5.5.0) | 🟢 Low | Dependabot auto-updates |
 
 ### 📦 Dependency Management Philosophy
 
@@ -370,7 +370,7 @@ flowchart LR
     end
 
     subgraph VALIDATION["✅ Automated Validation"]
-        QUALITY_GATES["🛡️ Quality Gates<br/>• 5933+ tests<br/>• E2E tests (Playwright 1.60.0)<br/>• ESLint 10 + HTMLHint 1.9 + axe-core<br/>• TypeScript 6 strict mode<br/>• MCP contract tests (EP/IMF/WB)"]
+        QUALITY_GATES["🛡️ Quality Gates<br/>• 5933+ tests<br/>• E2E tests (Playwright 1.66.1)<br/>• ESLint 10 + HTMLHint 1.9 + axe-core<br/>• TypeScript 7 strict mode<br/>• MCP contract tests (EP/IMF/WB)"]
         REVIEW_ACTION["📋 Dependency Review<br/>• License compatibility<br/>• Vulnerability check<br/>• Supply chain security"]
     end
 
@@ -413,7 +413,7 @@ gantt
 
     section Runtime (Old Schedule)
     Node.js 25 Current          :active, node25, 2025-10-22, 2026-04-30
-    Node.js 26 LTS (target)     :node26, 2026-04-22, 2029-04-30
+    Node.js 26 LTS (active)     :active, node26, 2026-04-22, 2029-04-30
 
     section Runtime (New Schedule - 1/year, all LTS)
     Node.js 27 Current+LTS (Target) :node27, 2027-04-01, 2030-04-30
@@ -421,9 +421,9 @@ gantt
     Node.js 29 Current+LTS          :node29, 2029-04-01, 2032-04-30
 
     section Build and Tooling (Review Horizon)
-    TypeScript 6.x (Active)     :active, ts6, 2026-03-01, 2028-12-31
-    TypeScript 7.x (Planning)   :ts7, 2027-06-01, 2030-12-31
-    ESLint 9.x (Active)         :active, eslint9, 2024-04-01, 2026-12-31
+    TypeScript 6.x (Alternate)  :ts6, 2026-03-01, 2028-12-31
+    TypeScript 7.x (Active build) :active, ts7, 2026-06-01, 2030-12-31
+    ESLint 10.x (Active)        :active, eslint10, 2026-03-01, 2028-12-31
 
     section Frontend (Evergreen)
     HTML5 Living Standard       :active, html5, 2024-01-01, 2032-12-31
@@ -459,7 +459,7 @@ gantt
 
 | 🚨 **Risk** | 📊 **Probability** | 💥 **Impact** | 🔧 **Mitigation** |
 |------------|--------------------|--------------|--------------------|
-| Node.js Current EOL | Imminent (~Apr 2026) | High | Immediate upgrade to Node.js 26 LTS on release day |
+| Node.js 26 LTS EOL | Apr 2029 | Medium | Plan migration to a supported Node.js LTS before end of support |
 | GitHub Pages discontinuation | Very Low | High | Static files portable to any CDN host (Cloudflare, Netlify, S3) |
 | EP data source changes | Low | High | MCP Server abstraction layer isolates data format changes |
 | Dependency abandonment | Low | Medium | Minimal dependency footprint; all devDependencies only |
@@ -540,7 +540,7 @@ If sunset is triggered:
 
 ### 📦 npm Package (`euparliamentmonitor`)
 
-The project publishes the compiled package `euparliamentmonitor@0.9.28` (Apache-2.0) to [registry.npmjs.org](https://www.npmjs.com/package/euparliamentmonitor) via `.github/workflows/release.yml` with SLSA Level 3 provenance and SBOM attestation (SPDX).
+The project publishes the compiled package `euparliamentmonitor@1.0.103` (Apache-2.0) to [registry.npmjs.org](https://www.npmjs.com/package/euparliamentmonitor) via `.github/workflows/release.yml` with SLSA Level 3 provenance and SBOM attestation (SPDX).
 
 | Aspect | Policy |
 |--------|--------|
@@ -578,7 +578,7 @@ Each agentic workflow emits analysis artifacts (classification, threat-assessmen
 
 ### 🤖 gh-aw Agentic Workflow EOL
 
-Agentic workflows in `.github/workflows/news-*.md` are compiled to `.lock.yml` via `gh aw compile --validate` with pinned `GH_AW_VERSION: v0.77.3`. Workflow EOL triggers:
+Agentic workflows in `.github/workflows/news-*.md` are compiled to `.lock.yml` via `gh aw compile --validate` with pinned `GH_AW_VERSION: v1.0.1`. Workflow EOL triggers:
 
 | Trigger | Response |
 |---------|---------|
@@ -618,8 +618,8 @@ Should EOL conditions trigger migration, the successor platform will maintain **
 
 | Component | Current | Future Candidate | Migration Complexity |
 |-----------|---------|-------------------|---------------------|
-| **☕ Runtime** | Node.js 25 | Node.js 26 LTS (~Apr 2026, immediate) → Node.js 27+ (new annual schedule) | [![Medium](https://img.shields.io/badge/Complexity-Medium-yellow?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) |
-| **📝 Language** | TypeScript 6.x | TypeScript 7.x+ | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) |
+| **☕ Runtime** | Node.js 26+ (Node.js 26 LTS in production CI) | Node.js 27+ (new annual schedule) | [![Medium](https://img.shields.io/badge/Complexity-Medium-yellow?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) |
+| **📝 Language** | TypeScript 6.0.3 standard dependency; TypeScript 7.1.2 build alias | Adopt future TypeScript majors after compatibility validation | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) |
 | **📄 Frontend** | HTML5/CSS3 (static) | HTML5/CSS3 (evergreen, no change) | [![None](https://img.shields.io/badge/Complexity-None-lightgrey?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) |
 | **📦 Hosting** | AWS S3 + CloudFront (primary), GitHub Pages (fallback) | AWS S3 + CloudFront / Cloudflare Pages | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) |
 | **📡 Data** | EP MCP Server | EP MCP Server v2+ | [![Medium](https://img.shields.io/badge/Complexity-Medium-yellow?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) |
@@ -645,8 +645,8 @@ Should EOL conditions trigger migration, the successor platform will maintain **
 
 ```
 2026-04-30 (done)   ✅ Node.js 25 EOL — Migrated to Node.js 26 LTS
-2026-05-05 (now)    ✅ Node.js 26 LTS — Active Production (engines: >=26)
-2026-05-05 (now)    🔬 Node.js 26 Nightly — Running in CI (node-next job, continue-on-error)
+2026-12-31 (now)    ✅ Node.js 26 LTS — Active Production (engines: >=26)
+2026-12-31 (now)    🔬 Node.js 27 Nightly — Running in CI (node-next job, continue-on-error)
 2026-10-01          🆕 New Node.js release schedule takes effect
 2026-10-01          🔬 Node.js 27 Alpha — Upgrade CI matrix from nightly to alpha
 2027-04-01          📦 Node.js 27 Current — Begin migration validation
@@ -683,7 +683,7 @@ Should EOL conditions trigger migration, the successor platform will maintain **
 - **📦 Dependency Health Score:** OpenSSF Scorecard and vulnerability status
 - **⚡ Build Performance Tracking:** TypeScript compilation and news generation timing
 - **🧪 Test Pass Rate:** 5933+ passing tests (153 test files) + E2E test suite health
-- **📡 MCP Contract Stability:** EP MCP Server 1.4.54 integration tests + IMF SDMX schema tests + optional WB MCP
+- **📡 MCP Contract Stability:** EP MCP Server 1.4.77 package integration tests; workflow locks pin 1.4.54 and Copilot setup pins 1.4.68; plus IMF SDMX schema tests and optional WB MCP
 
 ### 🚨 Alerting Thresholds
 

@@ -19,24 +19,24 @@
     "maxFailures": 0,
     "metadata": {
       "ci": {
-        "commitHref": "https://github.com/Hack23/euparliamentmonitor/commit/e6611dcf99623e9b27d4c1a2e8afd10a69c1da55",
-        "commitHash": "e6611dcf99623e9b27d4c1a2e8afd10a69c1da55",
-        "buildHref": "https://github.com/Hack23/euparliamentmonitor/actions/runs/51488394932"
+        "commitHref": "https://github.com/Hack23/euparliamentmonitor/commit/c1176d2fdc1d1f7cbae027c8d5920b0e4a938165",
+        "commitHash": "c1176d2fdc1d1f7cbae027c8d5920b0e4a938165",
+        "buildHref": "https://github.com/Hack23/euparliamentmonitor/actions/runs/52939082157"
       },
       "gitCommit": {
-        "shortHash": "e6611dcf99",
-        "hash": "e6611dcf99623e9b27d4c1a2e8afd10a69c1da55",
-        "subject": "chore: update TypeScript toolchains (#2906)",
-        "body": "chore: update TypeScript toolchains (#2906)\n\n* chore: update TypeScript toolchains\n\nUpdate TypeScript 6 and 7 dependency aliases and refresh the lockfile.\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>\nAgent-Logs-Url: https://github.com/copilot/tasks/2cf9c3ba-6984-4678-bf4f-ce6598bebbd9\n\n* fix: override vulnerable tool dependencies\n\nPin patched axios, glob, minimatch, and ws versions while retaining TypeDoc's compatible minimatch version.\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>\nAgent-Logs-Url: https://github.com/copilot/tasks/2cf9c3ba-6984-4678-bf4f-ce6598bebbd9\n\n---------\n\nCo-authored-by: pethers <1726836+pethers@users.noreply.github.com>\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>",
+        "shortHash": "c1176d2fdc",
+        "hash": "c1176d2fdc1d1f7cbae027c8d5920b0e4a938165",
+        "subject": "docs: refresh current stack references (#2911)",
+        "body": "docs: refresh current stack references (#2911)\n\n* docs: refresh current stack references\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>\nAgent-Logs-Url: https://github.com/copilot/tasks/3b994815-7f74-4ee2-a569-91e5c6a92c6b\n\n* build: declare TypeScript 6 directly\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>\nAgent-Logs-Url: https://github.com/copilot/tasks/3b994815-7f74-4ee2-a569-91e5c6a92c6b\n\n---------\n\nCo-authored-by: pethers <1726836+pethers@users.noreply.github.com>\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>",
         "author": {
           "name": "James Pether Sörling",
           "email": "pethers@users.noreply.github.com",
-          "time": 1798077384000
+          "time": 1798707855000
         },
         "committer": {
           "name": "GitHub",
           "email": "noreply@github.com",
-          "time": 1798077384000
+          "time": 1798707855000
         },
         "branch": "main"
       },
@@ -50,24 +50,24 @@
         "retries": 2,
         "metadata": {
           "ci": {
-            "commitHref": "https://github.com/Hack23/euparliamentmonitor/commit/e6611dcf99623e9b27d4c1a2e8afd10a69c1da55",
-            "commitHash": "e6611dcf99623e9b27d4c1a2e8afd10a69c1da55",
-            "buildHref": "https://github.com/Hack23/euparliamentmonitor/actions/runs/51488394932"
+            "commitHref": "https://github.com/Hack23/euparliamentmonitor/commit/c1176d2fdc1d1f7cbae027c8d5920b0e4a938165",
+            "commitHash": "c1176d2fdc1d1f7cbae027c8d5920b0e4a938165",
+            "buildHref": "https://github.com/Hack23/euparliamentmonitor/actions/runs/52939082157"
           },
           "gitCommit": {
-            "shortHash": "e6611dcf99",
-            "hash": "e6611dcf99623e9b27d4c1a2e8afd10a69c1da55",
-            "subject": "chore: update TypeScript toolchains (#2906)",
-            "body": "chore: update TypeScript toolchains (#2906)\n\n* chore: update TypeScript toolchains\n\nUpdate TypeScript 6 and 7 dependency aliases and refresh the lockfile.\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>\nAgent-Logs-Url: https://github.com/copilot/tasks/2cf9c3ba-6984-4678-bf4f-ce6598bebbd9\n\n* fix: override vulnerable tool dependencies\n\nPin patched axios, glob, minimatch, and ws versions while retaining TypeDoc's compatible minimatch version.\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>\nAgent-Logs-Url: https://github.com/copilot/tasks/2cf9c3ba-6984-4678-bf4f-ce6598bebbd9\n\n---------\n\nCo-authored-by: pethers <1726836+pethers@users.noreply.github.com>\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>",
+            "shortHash": "c1176d2fdc",
+            "hash": "c1176d2fdc1d1f7cbae027c8d5920b0e4a938165",
+            "subject": "docs: refresh current stack references (#2911)",
+            "body": "docs: refresh current stack references (#2911)\n\n* docs: refresh current stack references\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>\nAgent-Logs-Url: https://github.com/copilot/tasks/3b994815-7f74-4ee2-a569-91e5c6a92c6b\n\n* build: declare TypeScript 6 directly\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>\nAgent-Logs-Url: https://github.com/copilot/tasks/3b994815-7f74-4ee2-a569-91e5c6a92c6b\n\n---------\n\nCo-authored-by: pethers <1726836+pethers@users.noreply.github.com>\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>",
             "author": {
               "name": "James Pether Sörling",
               "email": "pethers@users.noreply.github.com",
-              "time": 1798077384000
+              "time": 1798707855000
             },
             "committer": {
               "name": "GitHub",
               "email": "noreply@github.com",
-              "time": 1798077384000
+              "time": 1798707855000
             },
             "branch": "main"
           },
@@ -92,24 +92,24 @@
         "retries": 2,
         "metadata": {
           "ci": {
-            "commitHref": "https://github.com/Hack23/euparliamentmonitor/commit/e6611dcf99623e9b27d4c1a2e8afd10a69c1da55",
-            "commitHash": "e6611dcf99623e9b27d4c1a2e8afd10a69c1da55",
-            "buildHref": "https://github.com/Hack23/euparliamentmonitor/actions/runs/51488394932"
+            "commitHref": "https://github.com/Hack23/euparliamentmonitor/commit/c1176d2fdc1d1f7cbae027c8d5920b0e4a938165",
+            "commitHash": "c1176d2fdc1d1f7cbae027c8d5920b0e4a938165",
+            "buildHref": "https://github.com/Hack23/euparliamentmonitor/actions/runs/52939082157"
           },
           "gitCommit": {
-            "shortHash": "e6611dcf99",
-            "hash": "e6611dcf99623e9b27d4c1a2e8afd10a69c1da55",
-            "subject": "chore: update TypeScript toolchains (#2906)",
-            "body": "chore: update TypeScript toolchains (#2906)\n\n* chore: update TypeScript toolchains\n\nUpdate TypeScript 6 and 7 dependency aliases and refresh the lockfile.\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>\nAgent-Logs-Url: https://github.com/copilot/tasks/2cf9c3ba-6984-4678-bf4f-ce6598bebbd9\n\n* fix: override vulnerable tool dependencies\n\nPin patched axios, glob, minimatch, and ws versions while retaining TypeDoc's compatible minimatch version.\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>\nAgent-Logs-Url: https://github.com/copilot/tasks/2cf9c3ba-6984-4678-bf4f-ce6598bebbd9\n\n---------\n\nCo-authored-by: pethers <1726836+pethers@users.noreply.github.com>\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>",
+            "shortHash": "c1176d2fdc",
+            "hash": "c1176d2fdc1d1f7cbae027c8d5920b0e4a938165",
+            "subject": "docs: refresh current stack references (#2911)",
+            "body": "docs: refresh current stack references (#2911)\n\n* docs: refresh current stack references\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>\nAgent-Logs-Url: https://github.com/copilot/tasks/3b994815-7f74-4ee2-a569-91e5c6a92c6b\n\n* build: declare TypeScript 6 directly\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>\nAgent-Logs-Url: https://github.com/copilot/tasks/3b994815-7f74-4ee2-a569-91e5c6a92c6b\n\n---------\n\nCo-authored-by: pethers <1726836+pethers@users.noreply.github.com>\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>",
             "author": {
               "name": "James Pether Sörling",
               "email": "pethers@users.noreply.github.com",
-              "time": 1798077384000
+              "time": 1798707855000
             },
             "committer": {
               "name": "GitHub",
               "email": "noreply@github.com",
-              "time": 1798077384000
+              "time": 1798707855000
             },
             "branch": "main"
           },
@@ -218,12 +218,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 881,
+                      "duration": 927,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:14:53.553Z",
+                      "startTime": "2026-12-31T09:31:50.736Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -252,12 +252,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 948,
+                      "duration": 895,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:14:53.505Z",
+                      "startTime": "2026-12-31T09:31:50.731Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -286,12 +286,12 @@
                       "workerIndex": 2,
                       "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 923,
+                      "duration": 793,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:14:53.493Z",
+                      "startTime": "2026-12-31T09:31:50.813Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -317,15 +317,15 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 661,
+                      "duration": 821,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:14:54.516Z",
+                      "startTime": "2026-12-31T09:31:51.744Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -354,12 +354,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 738,
+                      "duration": 827,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:14:54.565Z",
+                      "startTime": "2026-12-31T09:31:51.776Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -385,15 +385,15 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 719,
+                      "duration": 715,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-24T02:14:54.566Z",
+                      "startTime": "2026-12-31T09:31:51.804Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -413,8 +413,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-24T02:14:52.647Z",
-    "duration": 2704.309,
+    "startTime": "2026-12-31T09:31:49.881Z",
+    "duration": 2783.005,
     "expected": 6,
     "skipped": 0,
     "unexpected": 0,
