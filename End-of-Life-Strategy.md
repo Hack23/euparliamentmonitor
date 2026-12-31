@@ -112,7 +112,7 @@ mindmap
         No EOL
         Progressive Enhancement
     Build and Tooling
-      TypeScript 7.1.2 (active build via typescript-7) + TypeScript 6.0.3 (typescript alias)
+      TypeScript 6.0.3 (typescript dependency) + TypeScript 7.1.2 (typescript-7 alias used by build)
         Configured compiler versions
         12-month major cycles
         Strict Mode Enabled
@@ -169,7 +169,7 @@ mindmap
 | **Technology Category** | **Current Version**       | **Release Model**               | **EOL Timeline**   | **Migration Complexity**                                                                                                                                |
 | ----------------------- | ------------------------- | ------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **☕ Node.js Runtime**  | 26.x (LTS, `engines: >=26`) | Annual release (odd = Current, even = LTS) | **~Apr 2029** ✅ | [![Medium](https://img.shields.io/badge/Complexity-Medium-yellow?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)     |
-| **📝 TypeScript**       | 7.1.2 active build + 6.0.3 alternate alias | Major every ~12 months          | Active development | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
+| **📝 TypeScript**       | 6.0.3 standard dependency + 7.1.2 build alias | Major every ~12 months          | Active development | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
 | **📄 HTML5/CSS3**       | Living Standard           | Evergreen                       | N/A (Perpetual)    | [![None](https://img.shields.io/badge/Complexity-None-lightgrey?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)  |
 | **⚡ ESLint**           | 10.17.0                  | Major annually                  | Active development | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
 | **🧪 Vitest**           | 5.1.2                    | Major annually                  | Active development | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)   |
@@ -337,7 +337,7 @@ flowchart TB
 | **Vitest** | Unit + integration testing (5933+ tests, 5.1.2) | 🟢 Low | Dependabot auto-updates |
 | **Playwright** | E2E + accessibility (1.66.1 + @axe-core/playwright 4.14.1) | 🟢 Low | Dependabot auto-updates |
 | **ESLint** | Code quality & security (10.17.0 + sonarjs 4.2.3 + security 4.2.1 + jsdoc 65.12.0) | 🟢 Low | Dependabot auto-updates |
-| **TypeScript** | Type-safe development (7.1.2 active build; 6.0.3 alternate alias; strict, ESM) | 🟢 Low | Dependabot auto-updates |
+| **TypeScript** | Type-safe development (6.0.3 standard dependency; 7.1.2 build alias; strict, ESM) | 🟢 Low | Dependabot auto-updates |
 | **HTMLHint** | HTML validation (1.9.2) | 🟢 Low | Dependabot auto-updates |
 | **TypeDoc** | API documentation (0.28.20) | 🟢 Low | Manual major version review |
 | **Chart.js** | Dashboard visualizations (4.6.4, vendored) | 🟢 Low | Manual version bump + `npm run copy-vendor` |
@@ -619,7 +619,7 @@ Should EOL conditions trigger migration, the successor platform will maintain **
 | Component | Current | Future Candidate | Migration Complexity |
 |-----------|---------|-------------------|---------------------|
 | **☕ Runtime** | Node.js 26+ (Node.js 26 LTS in production CI) | Node.js 27+ (new annual schedule) | [![Medium](https://img.shields.io/badge/Complexity-Medium-yellow?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) |
-| **📝 Language** | TypeScript 7.1.2 active build; TypeScript 6.0.3 alternate alias | Adopt future TypeScript majors after compatibility validation | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) |
+| **📝 Language** | TypeScript 6.0.3 standard dependency; TypeScript 7.1.2 build alias | Adopt future TypeScript majors after compatibility validation | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) |
 | **📄 Frontend** | HTML5/CSS3 (static) | HTML5/CSS3 (evergreen, no change) | [![None](https://img.shields.io/badge/Complexity-None-lightgrey?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) |
 | **📦 Hosting** | AWS S3 + CloudFront (primary), GitHub Pages (fallback) | AWS S3 + CloudFront / Cloudflare Pages | [![Low](https://img.shields.io/badge/Complexity-Low-lightgreen?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) |
 | **📡 Data** | EP MCP Server | EP MCP Server v2+ | [![Medium](https://img.shields.io/badge/Complexity-Medium-yellow?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) |

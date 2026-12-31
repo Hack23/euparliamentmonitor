@@ -147,10 +147,10 @@ environment.
   `gh-aw v1.0.1` (pin in `.github/workflows/compile-agentic-workflows.yml`) to `.lock.yml` for automated news generation with AI-driven political
   intelligence analysis. See [`.github/workflows/README.md`](.github/workflows/README.md).
 - **Toolchain**: `package.json` requires Node.js 26 or higher; `npm run build`
-  uses TypeScript 7.1.2, with TypeScript 6.0.3 also available through the
-  `typescript` alias. Quality tooling includes ESLint 10.17.0, Vitest 5.1.2,
-  Playwright 1.66.1, HTMLHint 1.9.2, and Prettier 3.10.3; API docs use TypeDoc
-  0.28.20.
+  uses TypeScript 7.1.2 through the `typescript-7` alias, while the standard
+  `typescript` dependency is 6.0.3. Quality tooling includes ESLint 10.17.0,
+  Vitest 5.1.2, Playwright 1.66.1, HTMLHint 1.9.2, and Prettier 3.10.3; API
+  docs use TypeDoc 0.28.20.
 - **Analysis-Artifact-Driven Article Pipeline**: Agents author the full
   Stage-B analysis-artifact set (`analysis/daily/<date>/<slug>/`, 39
   structured templates per run; repeat same-day runs reuse the folder and
