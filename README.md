@@ -134,16 +134,23 @@ The published site is the audience-facing companion to this npm/TypeScript packa
 
 ## Current Status
 
-**MCP Server Integration**: The project uses the
+**MCP Server Integration**: The package uses
 [European-Parliament-MCP-Server](https://github.com/Hack23/European-Parliament-MCP-Server)
-package version v1.4.54 for accessing real EU Parliament data via the Model Context Protocol; the Copilot runner in `.github/workflows/copilot-setup-steps.yml` currently installs v1.4.54 for the local MCP environment.
+v1.4.77 for accessing real EU Parliament data via the Model Context Protocol.
+The news-workflow lockfiles currently pin v1.4.54, while
+`.github/workflows/copilot-setup-steps.yml` installs v1.4.68 for the local MCP
+environment.
 
 - **MCP Server Status**: ✅ Fully operational — 60+ EP data tools available
   (feeds, direct lookups, analytical tools, intelligence correlation)
 - **Agentic Workflows**: 15 unified gh-aw markdown workflows — 14 article types (`news-<type>.md`, Stages A → B → C → D → E in one session) + `news-translate.md` (14-language flush translation) — compiled with
-  `gh-aw v0.82.3` (pin in `.github/workflows/compile-agentic-workflows.yml`) to `.lock.yml` for automated news generation with AI-driven political
+  `gh-aw v1.0.1` (pin in `.github/workflows/compile-agentic-workflows.yml`) to `.lock.yml` for automated news generation with AI-driven political
   intelligence analysis. See [`.github/workflows/README.md`](.github/workflows/README.md).
-- **Toolchain**: The build pipeline targets Node.js 26, uses TypeScript 6.0.2 as the default compiler, and keeps a dedicated TypeScript 7.0.1-rc compatibility build via `npm run tsc:7`.
+- **Toolchain**: `package.json` requires Node.js 26 or higher; `npm run build`
+  uses TypeScript 7.1.2 through the `typescript-7` alias, while the standard
+  `typescript` dependency is 6.0.3. Quality tooling includes ESLint 10.17.0,
+  Vitest 5.1.2, Playwright 1.66.1, HTMLHint 1.9.2, and Prettier 3.10.3; API
+  docs use TypeDoc 0.28.20.
 - **Analysis-Artifact-Driven Article Pipeline**: Agents author the full
   Stage-B analysis-artifact set (`analysis/daily/<date>/<slug>/`, 39
   structured templates per run; repeat same-day runs reuse the folder and
@@ -433,7 +440,7 @@ import type { ArticleCategory, LanguageCode } from 'euparliamentmonitor/types';
 
 ## 🔌 Data Sources
 
-**Primary — European Parliament MCP Server** ([Hack23/European-Parliament-MCP-Server](https://github.com/Hack23/European-Parliament-MCP-Server) v1.3.12+, fully operational):
+**Primary — European Parliament MCP Server** ([Hack23/European-Parliament-MCP-Server](https://github.com/Hack23/European-Parliament-MCP-Server) package dependency v1.4.77; news-workflow lockfiles pin v1.4.54; Copilot setup pins v1.4.68):
 
 - 🗳️ Plenary sessions, voting records, roll-call votes
 - 📜 Adopted texts, motions, resolutions, urgency files
@@ -494,7 +501,7 @@ EU Parliament Monitor implements **security-by-design** under the [Hack23 ISMS](
 ### Requirements
 
 - **Node.js** 26 or higher
-- **npm** 10 or higher (ships with Node.js 26)
+- **npm** (bundled with Node.js 26 or higher)
 - **Git**
 
 ### From source
